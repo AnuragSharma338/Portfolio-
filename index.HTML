@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag Sharma | Full Stack Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0b1220;
+    --bg-secondary:#111827;
+    --card:#182233;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --primary:#3b82f6;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.light{
+    --bg:#f8fafc;
+    --bg-secondary:#ffffff;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --border:rgba(15,23,42,.08);
+    --shadow:0 20px 50px rgba(15,23,42,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s ease;
+}
+
+.container{
+    width:min(1150px,90%);
+    margin:auto;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    backdrop-filter:blur(18px);
+    background:rgba(10,15,25,.75);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.light .navbar{
+    background:rgba(255,255,255,.8);
+}
+
+.nav-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:800;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.theme-btn{
+    background:var(--card);
+    border:none;
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:80px;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(59,130,246,.15);
+    color:var(--primary);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:.9rem;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1;
+    margin-bottom:18px;
+}
+
+.hero h2{
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:650px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 22px;
+    border-radius:14px;
+    font-weight:600;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-secondary{
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 5px solid #3b82f6;
+    box-shadow: 0 0 40px rgba(59,130,246,0.5);
+}
+
+.profile img:hover{
+    transform:scale(1.05);
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    font-size:2.2rem;
+    margin-bottom:50px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:30px;
+    box-shadow:var(--shadow);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+}
+
+.skill{
+    padding:12px 18px;
+    background:rgba(59,130,246,.12);
+    border-radius:12px;
+    display:inline-block;
+    margin:8px;
+}
+
+.exp-item{
+    margin-bottom:25px;
+}
+
+.exp-item h3{
+    margin-bottom:8px;
+}
+
+.exp-item p{
+    color:var(--muted);
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.contact-card{
+    text-align:center;
+}
+
+.contact-card a{
+    color:var(--primary);
+    text-decoration:none;
+}
+
+footer{
+    padding:30px;
+    text-align:center;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+}
+
+.hidden{
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:all .8s ease;
+}
+
+@media(max-width:900px){
+    .profile img{
+        width:250px;
+        height:250px;
+    }
+
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="container nav-content">
+<div class="logo">Anurag Sharma</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</div>
+
+<button class="theme-btn" id="themeToggle">🌙</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container hero-grid">
+
+<div>
+<div class="badge">Available for Opportunities</div>
+
+<h1>Anurag Sharma</h1>
+
+<h2>Full Stack Developer</h2>
+
+<p>
+Aspiring Full Stack Developer passionate about building scalable web applications and solving real-world problems through technology.
+Focused on modern JavaScript ecosystems, backend development, and creating seamless user experiences.
+</p>
+
+<div class="buttons">
+<a href="#contact" class="btn btn-primary">Contact Me</a>
+<a href="https://github.com/AnuragSharma338" target="_blank" class="btn btn-secondary">GitHub</a>
+</div>
+</div>
+
+<div class="profile">
+<img src="Anurag.jpeg" alt="Anurag Sharma">
+</div>
+
+</div>
+</section>
+
+<section id="about" class="hidden">
+<div class="container">
+<h2 class="section-title">About</h2>
+
+<div class="card">
+<p>
+Full Stack Developer passionate about building web applications and continuously learning modern technologies.
+Strong interest in JavaScript, React, Node.js, MongoDB, APIs, and problem-solving through Data Structures & Algorithms.
+Currently pursuing B.Tech while developing projects and improving software engineering skills.
+</p>
+</div>
+</div>
+</section>
+
+<section id="education" class="hidden">
+<div class="container">
+<h2 class="section-title">Education</h2>
+
+<div class="card">
+<h3>Bachelor of Technology (B.Tech)</h3>
+<p>Lloyd Institute of Engineering and Technology</p>
+<p>Expected Graduation: 2027</p>
+</div>
+
+</div>
+</section>
+
+<section id="skills" class="hidden">
+<div class="container">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="card">
+<span class="skill">HTML5</span>
+<span class="skill">CSS3</span>
+<span class="skill">JavaScript</span>
+<span class="skill">React.js</span>
+<span class="skill">Node.js</span>
+<span class="skill">Express.js</span>
+<span class="skill">Python</span>
+<span class="skill">c++</span>
+<span class="skill">MongoDB</span>
+<span class="skill">REST APIs</span>
+<span class="skill">Git</span>
+<span class="skill">GitHub</span>
+<span class="skill">Java</span>
+<span class="skill">DSA</span>
+<span class="skill">Responsive Design</span>
+</div>
+
+</div>
+</section>
+
+<section id="experience" class="hidden">
+<div class="container">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="card exp-item">
+<h3>Fresher</h3>
+<p>
+Actively building projects, learning Full Stack Development,
+Data Structures & Algorithms, and contributing to personal development projects.
+</p>
+</div>
+
+</div>
+</section>
+
+<section id="projects" class="hidden">
+<div class="container">
+
+<h2 class="section-title">Projects</h2>
+
+<div id="repoContainer" class="grid">
+
+<div class="card">
+<h3>GitHub Projects</h3>
+<p>
+Repositories will automatically load from GitHub profile using GitHub API.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="contact" class="hidden">
+<div class="container">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact-grid">
+
+<div class="card contact-card">
+<h3>Email</h3>
+<a href="mailto:anuragbhardwaj78900@gmail.com">
+anuragbhardwaj78900@gmail.com
+</a>
+</div>
+
+<div class="card contact-card">
+<h3>LinkedIn</h3>
+<a target="_blank"
+href="https://www.linkedin.com/in/anurag-sharma-23a257330/">
+View Profile
+</a>
+</div>
+
+<div class="card contact-card">
+<h3>GitHub</h3>
+<a target="_blank"
+href="https://github.com/AnuragSharma338">
+@AnuragSharma338
+</a>
+</div>
+
+<div class="card contact-card">
+<h3>Location</h3>
+<p>Greater Noida, Uttar Pradesh, India</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Anurag Sharma • Full Stack Developer
+</footer>
+
+<script>
+const toggle=document.getElementById("themeToggle");
+
+toggle.addEventListener("click",()=>{
+document.body.classList.toggle("light");
+toggle.textContent=
+document.body.classList.contains("light")
+? "☀️" : "🌙";
+});
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+},{threshold:0.15});
+
+document.querySelectorAll(".hidden")
+.forEach(el=>observer.observe(el));
+
+async function loadRepos(){
+try{
+const response=await fetch(
+"https://api.github.com/users/AnuragSharma338/repos?sort=updated&per_page=6"
+);
+
+const repos=await response.json();
+
+const container=document.getElementById("repoContainer");
+
+if(Array.isArray(repos)){
+container.innerHTML="";
+
+repos.forEach(repo=>{
+const card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<h3>${repo.name}</h3>
+<p style="margin:15px 0;color:var(--muted)">
+${repo.description || "Project repository"}
+</p>
+<a href="${repo.html_url}"
+target="_blank"
+style="color:var(--primary);text-decoration:none;font-weight:600">
+View Repository →
+</a>
+`;
+
+container.appendChild(card);
+});
+}
+}catch(error){
+console.log(error);
+}
+}
+
+loadRepos();
+</script>
+
+</body>
+</html>
